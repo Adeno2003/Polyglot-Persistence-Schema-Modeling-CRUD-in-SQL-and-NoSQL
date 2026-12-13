@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daytrip · Trip planner</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/sound.svg">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true">
+          <rect width="42" height="42" rx="13" fill="#00665a"/>
+          <path d="M10 29 18 12l5 10 4-7 6 14" stroke="#f2f9de" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="28" cy="9" r="3.5" fill="#ffd18a"/>
+        </svg>Daytrip
+      </div>
+      <div class="switcher" role="group" aria-label="Choose a database">
+        <button data-engine="sql" aria-pressed="true">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="5" rx="7" ry="3"/><path d="M3 5v10a7 3 0 0 0 14 0V5M3 10a7 3 0 0 0 14 0"/></svg>SQLite
+        </button>
+        <button data-engine="nosql" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 2Q5 2 5 5v2q0 3-3 3 3 0 3 3v2q0 3 3 3m4-16q3 0 3 3v2q0 3 3 3-3 0-3 3v2q0 3-3 3"/></svg>LevelDB
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside>
+      <div class="row"><h2>Your trips</h2><span class="count" id="count">0</span></div>
+      <button class="primary wide" id="new"><span aria-hidden="true">＋</span> New trip</button>
+      <nav id="trips" aria-label="Saved trips"></nav>
+      <div class="engine">
+        <div class="eyebrow"><span class="dot"></span><span id="model">SQLite · Relational</span></div>
+        <p id="hint">Trips and stops live in separate tables. A join brings them together.</p>
+        <button class="link" id="checks">Run API checks <span aria-hidden="true">→</span></button>
+        <p id="results" role="status" hidden></p>
+      </div>
+    </aside>
+    <section>
+      <p id="error" role="alert" hidden></p>
+      <div class="card">
+        <div class="cover">
+          <div class="eyebrow" id="caption">Seattle, Washington</div>
+          <h1 id="title">Plan a day out</h1>
+        </div>
+        <div class="content" id="welcome">
+          <h2>Explore Seattle</h2>
+          <p>Start with three local favorites, or create your own trip.</p>
+          <button class="primary" id="sample">Use Seattle sample <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="content" id="itinerary" hidden>
+          <div class="row actions">
+            <h2>Itinerary</h2>
+            <button class="link" id="rename">Rename</button>
+            <button class="link danger" id="delete">Delete trip</button>
+          </div>
+          <div class="progress"><progress id="progress" aria-label="Stops visited" max="1" value="0"></progress><span id="visited"></span></div>
+          <ol id="stops"></ol>
+          <form id="add">
+            <input id="name" aria-label="Stop name" required maxlength="80" placeholder="Add a place to visit" autocomplete="off">
+            <button class="primary">Add stop</button>
+          </form>
+        </div>
+      </div>
+      <details id="inspect" hidden>
+        <summary>View trip data <span id="status"></span></summary>
+        <p id="source"></p>
+        <pre id="data"></pre>
+      </details>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-heading">
+    <form id="edit">
+      <h2 id="dialog-heading">New trip</h2>
+      <label for="trip-title">Trip name</label>
+      <input id="trip-title" maxlength="80" required placeholder="Seattle Saturday" autocomplete="off">
+      <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Create trip</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" preserveAspectRatio="xMidYMid slice">
+  <title>Seattle skyline and Mount Rainier across Puget Sound at sunset</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#87cacc"/><stop offset=".48" stop-color="#ffe3ba"/><stop offset="1" stop-color="#ffae86"/>
+    </linearGradient>
+    <linearGradient id="lake" x2=".15" y2="1">
+      <stop stop-color="#a4d2c8"/><stop offset="1" stop-color="#368487"/>
+    </linearGradient>
+    <path id="fir" d="M0 0 -7 18 -3 17 -11 29 -5 27 -15 43 -3 40 -3 48 3 48 3 40 15 43 5 27 11 29 3 17 7 18Z"/>
+    <pattern id="windows" width="9" height="11" patternUnits="userSpaceOnUse">
+      <rect width="9" height="11" fill="#265963"/><path d="M1 3h4" stroke="#81aba6" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H900V290H0Z"/>
+  <circle cx="668" cy="89" r="58" fill="#fff4cb"/>
+  <g fill="#fff6d9" opacity=".77">
+    <path d="M19 64q20-8 48-6 27-18 58-4 34-1 60 10Zm208-14q39-8 56-5 18-15 53-3 40-1 66 8Zm339 53q40-8 49-6 15-10 56 1l57 5ZM712 51q19-7 43-7 25-16 62-3l73 10Z"/>
+  </g>
+  <path fill="#84afb0" d="M0 144 119 98l58 18 71-26 31 7 31-9 67 19 73-12 51 18 20-6 112 43 136-54 50 14 81-37v119H0Z"/>
+  <path fill="#578c92" d="m153 149 99-31 67-12 65-22 33-22 21-3 22 11 34 26 50 13 78 38 47 25H150Z"/>
+  <path fill="#ffefd6" d="m296 110 88-26 33-22 21-3 22 11 34 26 50 13-61-5-28-18 19 23-39-26-12 15 4-21-51 31 24-24-37 19 7-9Z"/>
+  <path fill="#37777b" d="m0 117 57 3 39 14 51-9 114 23 77-13 44 11 64-20 101 15 14 10 109 6 60-32 38 3 73-19 59-26v119H0Z"/>
+  <path fill="#235963" d="M0 156Q58 156 121 170T248 164Q286 150 330 166T450 167L561 157L647 173L715 147 900 126V201H0Z"/>
+  <path fill="url(#lake)" d="M0 188H900V290H0Z"/>
+  <g fill="#366d75">
+    <path d="M388 189v-25h51v-17h19v22h25v-42h15v17h22v-27h12v22h38v-30h20v33h57v-16h21v26h34v-23h37v-16h43v-8h18v85Z"/>
+  </g>
+  <g fill="#164651">
+    <path d="M416 190v-12h47v-22h30v15h21v-36h23v12h14v-19h21v-27h25v71h22v-25h31v-12h18v23h17v-43h25V98h28v60h28v-33h39v-15h25v45h36v35Z"/>
+    <path d="M582 101v-8h8v8m135 0V85h3v16m-7 0V90h2v11"/>
+    <path d="M621 183q20-76 11-104h9q-10 28 12 104h-5l-11-41-11 41Zm7-55 8-32 7 32Z" fill-rule="evenodd"/>
+    <path d="m611 72 12-3 4-5 8-2 1-24h2l1 24 8 2 4 5 12 3-15 5-4 6h-14l-4-6Z"/>
+    <path d="m616 72 19 2 23-2" fill="none" stroke="#ffd89e" stroke-width="2"/>
+  </g>
+  <path fill="url(#windows)" d="M548 152h18v30h-18zm168-46h15v66h-15zm-137 2h12v45h-12zm203 34h16v35h-16z"/>
+  <path fill="#113e46" d="M294 191q181-6 221-15l78 2 17 6 71-13 45 8 64-20 110 26v10Z"/>
+  <g fill="none" stroke="#fff5d8" opacity=".8" stroke-width="2" stroke-linecap="round">
+    <path d="M595 210h119m-98 7h67m-2 9h50m-117 14h104m-220-40h61m-237 16h96m310-10h86M86 213h97m-20 12h83m213 9h44m-11 6h81"/>
+  </g>
+  <path d="M228 79q9-2 13 4 3-7 12-9m-50 18q9-2 13 4 3-7 12-9m34-20q6-2 10 3 3-6 8-7" fill="none" stroke="#26535b" stroke-width="2.5" stroke-linecap="round"/>
+  <g fill="#fdf5e0"><path d="M502 216h18l-6 4h-10zm2-2 7-18v18zm9 0v-10l5 10z"/></g>
+  <g fill="#0d4549">
+    <path d="M0 120 42 139 94 184 163 202 225 236 287 243 376 290H0ZM900 142 846 167 798 221 746 241 681 267 646 290H900Z"/>
+    <use href="#fir" transform="translate(6 22) scale(3.7)"/><use href="#fir" transform="translate(41 61) scale(3)"/>
+    <use href="#fir" transform="translate(76 110) scale(2)"/><use href="#fir" transform="translate(102 120) scale(2.1)"/>
+    <use href="#fir" transform="translate(142 145) scale(1.7)"/><use href="#fir" transform="translate(165 170) scale(1.25)"/>
+    <use href="#fir" transform="translate(875 53) scale(3.7)"/><use href="#fir" transform="translate(835 92) scale(2.9)"/>
+    <use href="#fir" transform="translate(804 140) scale(2.2)"/><use href="#fir" transform="translate(775 175) scale(1.8)"/>
+    <use href="#fir" transform="translate(747 195) scale(1.3)"/><use href="#fir" transform="translate(722 220)"/>
+  </g>
+</svg>

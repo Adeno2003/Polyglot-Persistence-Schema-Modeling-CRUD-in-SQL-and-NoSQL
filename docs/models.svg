@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="466" viewBox="0 0 1080 466" role="img" aria-labelledby="title desc">
+  <title id="title">The same trip in SQLite and LevelDB</title>
+  <desc id="desc">SQLite links one trip to zero or many stops via the trip_id foreign key. LevelDB stores a JSON value with an ordered array of stops under one trip key. Timestamps and long IDs omitted for space.</desc>
+  <rect width="1080" height="466" rx="20" fill="#f3f7f4"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#153834">
+    <text x="32" y="47" font-weight="700" font-size="25">SQLite</text>
+    <text x="535" y="47" font-weight="700" font-size="25">LevelDB</text>
+    <g font-size="18" fill="#415e58">
+      <text x="32" y="78">Two tables, joined on trip ID</text>
+      <text x="535" y="78">One key holds the entire itinerary</text>
+    </g>
+    <g fill="white" stroke="#b5ccc5">
+      <rect x="32" y="105" height="115" width="450" rx="12"/>
+      <rect x="32" y="286" height="119" width="450" rx="12"/>
+    </g>
+    <g fill="#00665a" font-weight="700" font-size="21">
+      <text x="54" y="137">trips</text>
+      <text x="54" y="317">stops</text>
+    </g>
+    <g font-size="18" font-family="Consolas, monospace">
+      <text x="54" y="168">PK  id</text><text x="248" y="168">a1</text>
+      <text x="97" y="196">title</text><text x="248" y="196">Seattle Saturday</text>
+      <text x="54" y="346">PK  id</text><text x="248" y="346">b2</text>
+      <text x="54" y="371" fill="#00665a" font-weight="bold">FK  trip_id</text><text x="248" y="371" fill="#00665a" font-weight="bold">a1</text>
+      <text x="54" y="395">position, name, visited</text>
+    </g>
+    <path d="M118 220v40m0 12v14m-11-59h22m-22 6h22m-22 53 11-14 11 14" stroke="#00665a" fill="none" stroke-width="2.5"/>
+    <circle cx="118" cy="266" r="6" fill="white" stroke="#00665a" stroke-width="2.5"/>
+    <text x="153" y="259" font-size="17">1 trip → 0 or more stops</text>
+    <rect x="535" y="105" width="512" height="300" rx="12" fill="#103b37"/>
+    <g font-family="Consolas, monospace" font-size="18" fill="#f1f5ec">
+      <text x="559" y="141" fill="#ffd494">db.get("trip:a1")</text>
+      <path stroke="#3f605b" d="M559 157h464"/>
+      <text x="559" y="185">{</text>
+      <text x="584" y="210">"id": "a1",</text>
+      <text x="584" y="235">"title": "Seattle Saturday",</text>
+      <text x="584" y="260" fill="#8ce3cc">"stops": [{</text>
+      <text x="608" y="285">"id": "b2",</text>
+      <text x="608" y="310">"name": "Pike Place Market",</text>
+      <text x="608" y="335">"visited": false</text>
+      <text x="584" y="360" fill="#8ce3cc">}]</text>
+      <text x="559" y="385">}</text>
+    </g>
+    <text x="32" y="442" fill="#526d66" font-size="16">IDs are shortened and timestamps are hidden for readability.</text>
+  </g>
+</svg>

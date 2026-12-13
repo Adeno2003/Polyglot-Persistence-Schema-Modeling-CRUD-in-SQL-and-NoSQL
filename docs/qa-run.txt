@@ -1,0 +1,132 @@
+Daytrip local QA run
+v24.24.0
+SQLite 3.54.1
+classic-level 3.0.0
+
+$ node --trace-warnings --test --test-reporter=spec test/api.test.js
+✔ sql | full HTTP CRUD, empty trips, stop ownership and read-back (99.618285ms)
+✔ sql | validation, 30-stop limit and missing parents (37.917424ms)
+✔ sql | 12 parallel requests keep every stop (38.025833ms)
+✔ nosql | full HTTP CRUD, empty trips, stop ownership and read-back (39.768692ms)
+✔ nosql | validation, 30-stop limit and missing parents (24.584339ms)
+✔ nosql | 12 parallel requests keep every stop (21.132626ms)
+✔ SQLite | enforced foreign key, indexed cascade, rollback on a failed second child (4.777931ms)
+✔ SQLite | quotes stay literal, SQL logs contain placeholders (10.911286ms)
+✔ LevelDB | one real get returns all embedded stops (11.830155ms)
+✔ Both stores | isolated data survives close and reopen (11.545817ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 473.287214
+
+$ node --trace-warnings test/browser.js
+Chromium 158.0.8127.0
+PASS 1366x880 sql | CRUD, validation, layout, console | HTTP 201 200 200 201 201 200 200 200 200 200 400 404
+PASS 1366x880 nosql | CRUD, validation, layout, console | HTTP 201 200 200 201 201 200 200 200 200 200 400 404
+PASS 375x812 sql | CRUD, validation, layout, console | HTTP 201 200 200 201 201 200 200 200 200 200 400 404
+PASS 375x812 nosql | CRUD, validation, layout, console | HTTP 201 200 200 201 201 200 200 200 200 200 400 404
+
+$ node --trace-warnings demo.js sql
+SQLite • Live database demo • Isolated temporary data
+
+1. CREATE a trip with two stops
+┌─────────┬────────────────────────────────────────┬────────────────────┐
+│ (index) │ id                                     │ title              │
+├─────────┼────────────────────────────────────────┼────────────────────┤
+│ 0       │ '629fd07c-b735-4a9b-97ad-ecd2d0fd8175' │ 'Seattle Saturday' │
+└─────────┴────────────────────────────────────────┴────────────────────┘
+┌─────────┬────────────────────────────────────────┬──────────┬─────────────────────┐
+│ (index) │ trip_id                                │ position │ name                │
+├─────────┼────────────────────────────────────────┼──────────┼─────────────────────┤
+│ 0       │ '629fd07c-b735-4a9b-97ad-ecd2d0fd8175' │ 1        │ 'Pike Place Market' │
+│ 1       │ '629fd07c-b735-4a9b-97ad-ecd2d0fd8175' │ 2        │ 'Gas Works Park'    │
+└─────────┴────────────────────────────────────────┴──────────┴─────────────────────┘
+
+2. READ the whole trip
+SELECT t.title, s.position, s.name, s.visited FROM trips t LEFT JOIN stops s ON s.trip_id = t.id WHERE t.id = ? ORDER BY s.position
+┌─────────┬────────────────────┬──────────┬─────────────────────┬─────────┐
+│ (index) │ title              │ position │ name                │ visited │
+├─────────┼────────────────────┼──────────┼─────────────────────┼─────────┤
+│ 0       │ 'Seattle Saturday' │ 1        │ 'Pike Place Market' │ 0       │
+│ 1       │ 'Seattle Saturday' │ 2        │ 'Gas Works Park'    │ 0       │
+└─────────┴────────────────────┴──────────┴─────────────────────┴─────────┘
+
+3. UPDATE the first stop to visited
+SELECT t.title, s.position, s.name, s.visited FROM trips t LEFT JOIN stops s ON s.trip_id = t.id WHERE t.id = ? ORDER BY s.position
+┌─────────┬────────────────────┬──────────┬─────────────────────┬─────────┐
+│ (index) │ title              │ position │ name                │ visited │
+├─────────┼────────────────────┼──────────┼─────────────────────┼─────────┤
+│ 0       │ 'Seattle Saturday' │ 1        │ 'Pike Place Market' │ 1       │
+│ 1       │ 'Seattle Saturday' │ 2        │ 'Gas Works Park'    │ 0       │
+└─────────┴────────────────────┴──────────┴─────────────────────┴─────────┘
+
+4. DELETE the trip and verify cleanup
+┌─────────┬─────────────────┬─────────────────┐
+│ (index) │ trips_remaining │ stops_remaining │
+├─────────┼─────────────────┼─────────────────┤
+│ 0       │ 0               │ 0               │
+└─────────┴─────────────────┴─────────────────┘
+
+5. Try to add a stop to the deleted trip
+PRAGMA foreign_keys = 1
+SQLite rejected the insert: FOREIGN KEY constraint failed (787)
+
+PASS • All checks completed.
+
+$ node --trace-warnings demo.js nosql
+LevelDB • Live database demo • Isolated temporary data
+
+1. CREATE a trip with two stops
+Stored one key: trip:1387819f-08ee-4ccb-8b35-5a79ae026171
+
+2. READ the whole trip
+One db.get("trip:1387819f-08ee-4ccb-8b35-5a79ae026171")
+{
+  "id": "1387819f-08ee-4ccb-8b35-5a79ae026171",
+  "title": "Seattle Saturday",
+  "created_at": "2026-12-13T04:30:03.576Z",
+  "updated_at": "2026-12-13T04:30:03.576Z",
+  "stops": [
+    {
+      "id": "2dc7338e-db3f-42ee-8b61-d05b812b154e",
+      "name": "Pike Place Market",
+      "visited": false,
+      "created_at": "2026-12-13T04:30:03.576Z",
+      "updated_at": "2026-12-13T04:30:03.576Z"
+    },
+    {
+      "id": "d3744d60-a069-4303-ae3b-037b46a7154a",
+      "name": "Gas Works Park",
+      "visited": false,
+      "created_at": "2026-12-13T04:30:03.576Z",
+      "updated_at": "2026-12-13T04:30:03.576Z"
+    }
+  ]
+}
+
+3. UPDATE the first stop to visited
+[
+  {
+    "id": "2dc7338e-db3f-42ee-8b61-d05b812b154e",
+    "name": "Pike Place Market",
+    "visited": true,
+    "created_at": "2026-12-13T04:30:03.576Z",
+    "updated_at": "2026-12-13T04:30:03.581Z"
+  },
+  {
+    "id": "d3744d60-a069-4303-ae3b-037b46a7154a",
+    "name": "Gas Works Park",
+    "visited": false,
+    "created_at": "2026-12-13T04:30:03.576Z",
+    "updated_at": "2026-12-13T04:30:03.576Z"
+  }
+]
+
+4. DELETE the trip and verify cleanup
+db.get after delete: undefined • keys left: []
+
+PASS • All checks completed.

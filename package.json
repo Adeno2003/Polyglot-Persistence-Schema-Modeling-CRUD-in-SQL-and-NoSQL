@@ -1,0 +1,21 @@
+{
+  "name": "daytrip-polyglot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One trip planner, two storage models. Week 05.",
+  "engines": { "node": ">=24.15.0" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-reporter=spec test/api.test.js",
+    "test:ui": "node test/browser.js",
+    "demo:sql": "node demo.js sql",
+    "demo:nosql": "node demo.js nosql"
+  },
+  "dependencies": {
+    "classic-level": "3.0.0"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}
